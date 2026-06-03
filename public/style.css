@@ -1,17 +1,114 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}    
-body{
-    background-color: rgb(41, 40, 53);
 }
-.tarefas{
-    background-color: white;
-    border-radius:20px;
+
+body {
+    background-color: rgb(41, 40, 53);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
     padding: 20px;
+}
+
+.tarefas {
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
     text-align: center;
-    font-size: 20px;
+    font-size: 18px;
     max-width: 700px;
-    margin: 10px auto;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarefas h1 {
+    color: rgb(41, 40, 53);
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.tarefas form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tarefas input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.tarefas input[type="text"]:focus {
+    outline: none;
+    border-color: rgb(41, 40, 53);
+}
+
+.tarefas input[type="submit"] {
+    padding: 12px 25px;
+    background-color: rgb(41, 40, 53);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.tarefas input[type="submit"]:hover {
+    background-color: rgb(60, 59, 75);
+}
+
+.lista {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.item-tarefa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #f9f9f9;
+    border-left: 4px solid rgb(41, 40, 53);
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.item-tarefa:hover {
+    background-color: #f0f0f0;
+}
+
+.item-tarefa span {
+    flex: 1;
+    color: rgb(41, 40, 53);
+}
+
+.btn-deletar {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-deletar:hover {
+    background-color: #cc0000;
+}
+
+.mensagem-vazia {
+    color: #999;
+    font-style: italic;
+    padding: 30px;
+    font-size: 18px;
 }

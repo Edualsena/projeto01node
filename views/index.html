@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,14 +8,25 @@
 </head>
 <body>
     <div class="tarefas">
+        <h1>Minhas Tarefas</h1>
         <form method="post">
-            <input type="text" name="tarefa">
+            <input type="text" name="tarefa" placeholder="Nova tarefa..." required>
             <input type="submit" name="acao" value="Inserir">
         </form>
-        <% for(let i = 0; i < tarefasList.length; i++){ %>
 
-            <p><%= tarefasList[i] %> | <a href="/deletar/<%= i%>">X</a></p>
-
+        <% if(tarefasList && tarefasList.length > 0) { %>
+            <div class="lista">
+                <% for(let i = 0; i < tarefasList.length; i++){ %>
+                    <div class="item-tarefa">
+                        <span><%= tarefasList[i] %></span>
+                        <form method="post" action="/deletar/<%= i %>" style="display:inline;">
+                            <button type="submit" class="btn-deletar">X</button>
+                        </form>
+                    </div>
+                <% } %>
+            </div>
+        <% } else { %>
+            <p class="mensagem-vazia">Nenhuma tarefa. Que dia relaxante! 😊</p>
         <% } %>
     </div>
 </body>

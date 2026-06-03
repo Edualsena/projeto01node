@@ -17,9 +17,12 @@ app.set('views', path.join(__dirname, '/views'));
 var tarefas = ['Arrumar o quarto','Comprar no supermercado'];
 
 app.post('/',(req,res)=>{
-    tarefas.push(req.body.tarefa);
-    res.render('index',{tarefasList:tarefas});
+    const tarefa = req.body.tarefa?.trim();
 
+    if(tarefa && tarefa.length > 0) {
+        tarefas.push(tarefa);
+    }
+    res.render('index',{tarefasList:tarefas});
 })
 
 app.get('/',(req,res)=>{
@@ -27,14 +30,13 @@ app.get('/',(req,res)=>{
     res.render('index',{tarefasList:tarefas});
 });
 
-app.get('/deletar/:id',(req,res)=>{
-    tarefas = tarefas.filter(function(val,index){
-        if(index != req.params.id){
-            return val;
-        }
-    })
-    res.render('index',{tarefasList:tarefas});
+app.post('/deletar/:id',(req,res)=>{
+    const id = parseInt(req.params.id);
 
+    if(id >= 0 && id < tarefas.length) {
+        tarefas.splice(id, 1);
+    }
+    res.redirect('/');
 })
 
 app.listen(5000,()=>{
